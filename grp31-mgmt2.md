@@ -1,10 +1,13 @@
-<pre>
 Ubuntu
+
 172.16.1.16
 
 User: ansible/Ans1ble2020!
+
 IP Address: 172.16.1.16
+
 Gateway: 172.16.1.2
+
 DNS: 172.16.1.12, 172.16.1.13
 
    - adduser ansible
@@ -22,12 +25,14 @@ To join the domain:
    - sudo realm discover group31.local
    - sudo realm join -u dc1dadmin group31.local
    - sudo nano /etc/sssd/sssd.conf
+
 Change use_fully_qualified_names = True to use_fully_qualified_names = False
    - sudo apt-get install ansible
    - sudo apt-get install sshpass ansible -y
    - sudo apt-get install python-pip python-setuptools -y
    - sudo pip install wheel pywinrm pywinrm[kerberos]
    - ssh-keygen
+
 Saved to location /home/ansible/.ssh/
 
 To All Boxes Ansible is Required On:
@@ -36,8 +41,9 @@ To All Boxes Ansible is Required On:
    - eval $(ssh-agent)
    - ssh-add -t 14400
    - sudo nano /etc/ansible/roles/inventory.txt
-In inventory.txt:
 
+In inventory.txt:
+<pre>
 [centos]
 grp31-util
 grp31-dhcp1
@@ -58,20 +64,26 @@ grp31-dhcp2
         
 [firewall]
 grp31-fw1
+</pre>
 
   - ansible dhcp -m ping -i /etc/ansible/roles/inventory.txt to test to make sure everything works
 
 To Add Windows To Ansible
    - sudo apt install python3-pip
    - sudo apt-get install python3-winrm
+
 In the hosts file:
+<pre>
 [win]
 grp31-dc1
+</pre>
 
    - mkdir /etc/ansible/group_vars
    - sudo chmod -r 777 /etc/ansible/
    - sudo nano /etc/ansible/group_vars/win.yaml
+
 In win.yaml:
+<pre>
 ---
 
 ansible_user: ansible
@@ -88,12 +100,16 @@ ansible_winrm_port: 5985
 
 ansible_python_interpreter: C:\Users\ansible\AppData\Local\Programs\Python\Python38\python
 
-ansible win -m win_ping //this tests the connection to the server
+</pre>
+
+   - ansible win -m win_ping //this tests the connection to the server
 
 To Create A Linux User with Sudo capabilities:
-In /etc/ansible/roles
-   - vi linux_user.yml
 
+In /etc/ansible/roles
+
+   - vi linux_user.yml
+<pre>
 ---
 - hosts: grp31-dhcp1
   become: true
@@ -107,8 +123,7 @@ In /etc/ansible/roles
           shell: /bin/bash
           system: no
           home: /home/ansibletest
+</pre>
 
 Then:
    - ansible-playbook -i inventory.txt linux_user.yml
-
-</pre>
