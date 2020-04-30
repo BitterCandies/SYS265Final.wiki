@@ -25,11 +25,10 @@ To join the domain:
 
      sudo nano /etc/sssd/sssd.conf
 Change use_fully_qualified_names = True to use_fully_qualified_names = False
+
      sudo apt-get install docker
      sudo apt-get install docker-compose
-
 *Followed part of the original lab
-
 As root:
      apt update
      apt install apt-transport-https ca-certificates curl software-properties-common
@@ -70,8 +69,6 @@ services:
       ME_CONFIG_MONGODB_ADMINPASSWORD: Admin2020!
 
 Then do:
-
      docker-compose -f stack.yml up
-
 Wait for it to initialize
 Connect to http://grp31-docker:8081
