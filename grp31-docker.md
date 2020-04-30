@@ -1,9 +1,12 @@
-<pre>
+
 Ubuntu
+
 LAN: 172.16.1.5
 
 User/Admin Pass/Admin2020!
+
 Gateway: 172.16.1.2
+
 DNS: 172.16.1.12, 172.16.1.13
 
    - adduser ansible
@@ -23,11 +26,14 @@ To join the domain:
    - sudo realm join -u dc1dadmin group31.local
 
    - sudo nano /etc/sssd/sssd.conf
+
 Change use_fully_qualified_names = True to use_fully_qualified_names = False
 
    - sudo apt-get install docker
    - sudo apt-get install docker-compose
+
 *Followed part of the original lab
+
 As root:
    - apt update
    - apt install apt-transport-https ca-certificates curl software-properties-common
@@ -39,18 +45,18 @@ As root:
    - systemctl status docker
 
 Installing MongoDB
+
 Go to docker
+
 In Admin’s home directory /home/admin/:
    - mkdir docker
    - cd docker
    - firewall-cmd --add-port 8081/tcp --permanent
    - firewall-cmd --reload
    - vi stack.yml
-
+<pre>
 version: '3.1'
-
 services:
-
   mongo:
     image: mongo
     restart: always
@@ -66,8 +72,11 @@ services:
     environment:
       ME_CONFIG_MONGODB_ADMINUSERNAME: root
       ME_CONFIG_MONGODB_ADMINPASSWORD: Admin2020!
+</pre>
 
 Then do:
    - docker-compose -f stack.yml up
+
 Wait for it to initialize
+
 Connect to http://grp31-docker:8081
