@@ -1,26 +1,35 @@
-<pre>
 Server 2019 GUI
+
 172.16.1.14
 
 MGMT1 Administrator Password: Admin2020!
+
 Gateway: 172.16.1.2
+
 DNS: 172.16.1.12,13
 
 In Server Manager
+
      Add Roles/Features
+
           DNS Manager
 
 Join Domain
+
 Powershell: 
    - Add-Computer -DomainName group31.local -Credential dc1dadmin
      (input password when prompted)
 
 Server Manager
+
      Add Servers
+
           DNS
+
                Find DC1 & 2
 
 Group Policy Objects:
+
 RDP GPO
    - Open Group Policy Management
    - New GPO in group31.local named “RDP”
@@ -33,6 +42,7 @@ RDP GPO
    - Move WKS1 & WKS2 into Final OU > Computers
    - Link existing GPO “RDP” to Final OU > Computers
    - Enforce GPO
+
 On WKS1 and WKS2
    - gpupdate /force
 
@@ -46,8 +56,10 @@ Wallpaper GPO
    - Edit “Wallpaper” > User Config > Policies > Admin Templates > Desktop >Desktop
    - Enable “Desktop Wallpaper” and specify file path as the share location
    - Enforce GPO
+
 On WKS1, WKS2 & MGMT1
    - gpupdate /force
+
 Works with basicuser, wksuser1-1 and wksuser1-2 profiles ONLY
 
 Profiles and DFS Share GPO
@@ -65,7 +77,8 @@ Profiles and DFS Share GPO
    - Enable “ Set roaming profile path for all users logging into this computer”
    - Enter DFS location of respective folder in Roaming Profile Path: > Apply
    - Enforce GPO
+
 On WKS1, WKS2
    - gpupdate /force
+
 Works with wksuser1-1 and wksuser1-2 profiles
-</pre>
