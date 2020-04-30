@@ -1,7 +1,6 @@
 <pre>
-grp31-docker:
-LAN: 172.16.1.5
 Ubuntu
+LAN: 172.16.1.5
 
 User/Admin Pass/Admin2020!
 Gateway: 172.16.1.2
