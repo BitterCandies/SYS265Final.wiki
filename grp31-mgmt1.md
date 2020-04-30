@@ -1,3 +1,4 @@
+<pre>
 Server 2019 GUI
 172.16.1.14
 
@@ -67,3 +68,4 @@ Profiles and DFS Share GPO
 On WKS1, WKS2
    - gpupdate /force
 Works with wksuser1-1 and wksuser1-2 profiles
+</pre>
