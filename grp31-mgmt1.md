@@ -4,6 +4,8 @@ Server 2019 GUI
 
 MGMT1 Administrator Password: Admin2020!
 
+basicuser/Admin2020!
+
 Gateway: 172.16.1.2
 
 DNS: 172.16.1.12,13
