@@ -26,7 +26,7 @@ subnet 192.168.56.0 netmask 255.255.255.0 {
         option subnet-mask              255.255.255.0;
         option domain-search            "group31.local";
         option domain-name-servers      192.168.56.1;
-        range   192.168.56.200   192.168.56.254;
+        range   172.16.1.200   172.16.1.254;
 }
 
 And for DHCP2:
@@ -41,7 +41,7 @@ subnet 192.168.56.0 netmask 255.255.255.0 {
         option subnet-mask              255.255.255.0;
         option domain-search            "group31.local";
         option domain-name-servers      192.168.56.1;
-        range   192.168.56.100   192.168.56.199;
+        range   172.16.1.100   172.16.1.199;
 }
 
 systemctl start dhcpd
