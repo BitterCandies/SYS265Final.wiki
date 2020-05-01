@@ -127,3 +127,28 @@ In /etc/ansible/roles
 
 Then:
    - ansible-playbook -i inventory.txt linux_user.yml
+
+Write the following into aptinstall.yml:
+<pre>
+---
+  - hosts: ubuntu
+    become: yes
+    tasks:
+       - name: install apache2
+         apt: name=apache2 update_cache=yes state=latest
+       - name: mod_rewrite
+         apache2_module: name=rewrite state=present
+         notify:
+            - restart apache2
+       - name: apache2
+         command: systemctl start apache2
+    handlers:
+       - name: restart apache2
+         service: name=apache2 state=restarted
+</pre>
+
+Run:
+
+ansible-playbook -i inventory.txt aptinstall.yml --ask-become-pass
+
+Enter password when needed. Check apache2 status on grp31-docker.
